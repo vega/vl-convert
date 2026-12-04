@@ -21,7 +21,6 @@ use crate::VlVersion;
 use deno_core::anyhow::anyhow;
 use deno_core::error::AnyError;
 use std::collections::{BTreeSet, HashMap, HashSet};
-use std::path::Path;
 use vl_convert_google_fonts::{family_to_id, FontStyle, VariantRequest};
 
 /// Escape a string for safe embedding inside a JavaScript template literal.
@@ -139,7 +138,7 @@ pub fn get_vega_or_vegalite_script(
 pub async fn bundle_script(script: String, vl_version: VlVersion) -> Result<String, AnyError> {
     // Bundle dependencies
     let bundle_entry_point =
-        deno_core::resolve_path("vl-convert-index.js", Path::new(env!("CARGO_MANIFEST_DIR")))?;
+        deno_core::ModuleSpecifier::parse("file:///vl-convert/vl-convert-index.js")?;
     let mut loader = VlConvertBundleLoader::new(script, vl_version);
     let bundled = bundle(
         bundle_entry_point,
